@@ -1,0 +1,227 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  padding: 0;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+  background-attachment: fixed;
+  background-size: cover;
+  overflow: hidden; /* hide scroll from bubbles */
+}
+
+/* 🔹 Floating bubbles container */
+.bubbles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.bubbles span {
+  position: absolute;
+  bottom: -150px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: rise 20s infinite ease-in;
+}
+
+.bubbles span:nth-child(1) {
+  width: 80px;
+  height: 80px;
+  left: 10%;
+  animation-duration: 18s;
+  background: rgba(255, 182, 193, 0.4); /* pastel pink */
+}
+.bubbles span:nth-child(2) {
+  width: 60px;
+  height: 60px;
+  left: 25%;
+  animation-duration: 22s;
+  background: rgba(173, 216, 230, 0.4); /* pastel blue */
+}
+.bubbles span:nth-child(3) {
+  width: 100px;
+  height: 100px;
+  left: 40%;
+  animation-duration: 26s;
+  background: rgba(255, 218, 185, 0.4); /* pastel peach */
+}
+.bubbles span:nth-child(4) {
+  width: 50px;
+  height: 50px;
+  left: 55%;
+  animation-duration: 19s;
+  background: rgba(221, 160, 221, 0.4); /* pastel purple */
+}
+.bubbles span:nth-child(5) {
+  width: 90px;
+  height: 90px;
+  left: 70%;
+  animation-duration: 25s;
+  background: rgba(152, 251, 152, 0.4); /* pastel green */
+}
+.bubbles span:nth-child(6) {
+  width: 40px;
+  height: 40px;
+  left: 85%;
+  animation-duration: 20s;
+  background: rgba(255, 240, 245, 0.5); /* soft blush */
+}
+
+/* Bubble animation */
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* 🔹 Card styling */
+.card {
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  background-color: rgba(0, 0, 0, 0.55);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 60%;
+  height: 80vh;
+  box-shadow: rgba(77, 77, 80, 0.25) 0px 50px 100px -20px,
+              rgba(0, 0, 0, 0.3) 0px 30px 60px -30px,
+              rgba(255, 255, 255, 0.3) 0px -2px 6px 0px inset;
+  margin-top: 60px;
+  transition: transform 0.3s ease-in-out;
+  z-index: 1;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+@media screen and (max-width: 800px) {
+  .card {
+    width: 90%;
+    height: 400px;
+  }
+}
+
+/* 🔹 Assistant Image Styling */
+#logo {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-top: -3rem;
+  display: block;
+  border: 3px solid #fff;
+  box-shadow: 0 0 25px rgba(255, 105, 180, 0.6);
+  transition: transform 0.3s ease;
+}
+
+#logo:hover {
+  transform: scale(1.05);
+}
+
+@media screen and (max-width: 800px) {
+  #logo {
+    width: 120px;
+    height: 120px;
+    margin-top: -2rem;
+  }
+}
+
+#name {
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-top: 15px;
+  background: linear-gradient(90deg, #ff85c1, #ffd166);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0px 0px 12px rgba(255, 118, 136, 0.6);
+}
+
+.ass {
+  color: #ffd166;
+  font-weight: 600;
+}
+
+#self {
+  color: #ffffff;
+  font-size: 1rem;
+  text-align: center;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+@media screen and (max-width: 800px) {
+  #self {
+    font-size: 0.9rem;
+  }
+}
+
+#voice {
+  width: 100px;
+  height: 100px;
+  display: none;
+}
+
+#btn {
+  width: 40%;
+  margin-top: 20px;
+  background: linear-gradient(90deg, #ff758c, #ff7eb3);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0px 4px 15px rgba(255, 118, 136, 0.6);
+  transition: all 0.4s ease-in-out;
+}
+
+@media screen and (max-width: 800px) {
+  #btn {
+    font-size: 0.8rem;
+    width: 70%;
+  }
+}
+
+#btn:hover {
+  box-shadow: 0px 6px 20px rgba(255, 118, 136, 0.8);
+  transform: translateY(-3px);
+  letter-spacing: 1.5px;
+}
+
+footer {
+  color: rgb(240, 240, 240);
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
